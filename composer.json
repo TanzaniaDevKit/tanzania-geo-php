@@ -3,6 +3,11 @@
     "description": "Tanzania's regions, districts and wards as an offline lookup library for PHP. No database, no network, no dependencies.",
     "type": "library",
     "license": "proprietary",
+    "homepage": "https://github.com/TanzaniaDevKit/tanzania-geo-php",
+    "support": {
+        "issues": "https://github.com/TanzaniaDevKit/tanzania-geo-php/issues",
+        "source": "https://github.com/TanzaniaDevKit/tanzania-geo-php"
+    },
     "authors": [
         {
             "name": "Fikiri SM"

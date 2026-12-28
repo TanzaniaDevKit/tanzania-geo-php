@@ -3,8 +3,9 @@
 **Geographical data made simple.** Tanzania's regions, districts and wards as an
 offline lookup library for PHP.
 
-Part of **TanzaniaGeo**, a free, community-driven developer project that provides
-consistent, developer-friendly geographical data for Tanzania. Created by Fikiri SM.
+Part of [**TanzaniaGeo**](https://github.com/TanzaniaDevKit), a free,
+community-driven developer project that provides consistent, developer-friendly
+geographical data for Tanzania. Created by Fikiri SM.
 
 - 31 regions, 154 districts, 4,080 wards, embedded in the package
 - No database, no network, no dependencies, no PHP extensions
@@ -12,7 +13,7 @@ consistent, developer-friendly geographical data for Tanzania. Created by Fikiri
 - PHP 8.2 and later; works in any framework or none
 
 > **Status: 0.1.0 draft — not published to Packagist.** Until the first release,
-> install it from a clone of this repository; see [Install](#install).
+> install it from GitHub; see [Install](#install).
 >
 > This package provides **offline lookup**. It is not government verification or
 > an official register of administrative areas; see
@@ -21,33 +22,30 @@ consistent, developer-friendly geographical data for Tanzania. Created by Fikiri
 ## Install
 
 `tanzaniadevkit/tanzania-geo` is not on Packagist yet. Until its first release,
-install it from a clone of this repository with a Composer path repository. In
-your application's `composer.json`:
+install it from GitHub. Tell Composer where the repository is, in your
+application's `composer.json`:
 
 ```json
 "repositories": [
-    {
-        "type": "path",
-        "url": "../tanzania-geo-php",
-        "options": { "versions": { "tanzaniadevkit/tanzania-geo": "0.1.0" } }
-    }
+    { "type": "vcs", "url": "https://github.com/TanzaniaDevKit/tanzania-geo-php" }
 ]
 ```
 
 ```bash
-composer require tanzaniadevkit/tanzania-geo:^0.1.0
+composer require tanzaniadevkit/tanzania-geo:dev-main
 ```
 
-The `versions` option tells Composer which version the folder holds, because
-no release has been tagged. After the first release the command will be:
+`dev-main` is the current `main` branch, because no release has been tagged.
+After the first release the `repositories` entry is not needed and the command
+will be:
 
 ```bash
 composer require tanzaniadevkit/tanzania-geo
 ```
 
 Using Laravel? This package works there as it is, and
-`tanzaniadevkit/laravel-geo` (the `tanzania-geo-laravel` repository) adds a
-facade, a container service and a validation rule on top of it.
+[`tanzaniadevkit/laravel-geo`](https://github.com/TanzaniaDevKit/tanzania-geo-laravel) adds a facade, a
+container service and a validation rule on top of it.
 
 ## Quick start
 
@@ -414,7 +412,7 @@ returned at least once.
 ## Data and versions
 
 This package embeds one release of the canonical TanzaniaGeo dataset, which is
-maintained in the `tanzania-geo-data` repository.
+maintained in the [tanzania-geo-data](https://github.com/TanzaniaDevKit/tanzania-geo-data) repository.
 
 | Package | Dataset | API contract |
 |---|---|---|
@@ -429,13 +427,14 @@ $info->recordCounts;      // ['regions' => 31, 'districts' => 154, 'wards' => 40
 TanzaniaGeo::VERSION;     // '0.1.0', the package itself
 ```
 
-Every TanzaniaGeo SDK implements the same API contract (`docs/api-contract.md`
+Every TanzaniaGeo SDK implements the same API contract ([`docs/api-contract.md`](https://github.com/TanzaniaDevKit/tanzania-geo-data/blob/main/docs/api-contract.md)
 in the data repository) and passes the same 433 shared test cases, so a query
 gives the same answer in PHP, JavaScript, Python and Dart.
 
 Data problems (a misspelled, missing or misplaced ward) are fixed in the
-dataset, not here. Please report them to the `tanzania-geo-data` repository
-with its *Data correction* issue template.
+dataset, not here. Please report them to the
+[tanzania-geo-data](https://github.com/TanzaniaDevKit/tanzania-geo-data/issues/new/choose) repository with its
+_Data correction_ issue template.
 
 ## About the data
 
@@ -448,7 +447,8 @@ software applications.
 TanzaniaGeo is an independent community project. NBS does not endorse, own,
 maintain or sponsor it, and the records have not been checked one by one against
 a current official list. Open data-quality questions are listed in
-`docs/data-quality.md` in the `tanzania-geo-data` repository.
+[`docs/data-quality.md`](https://github.com/TanzaniaDevKit/tanzania-geo-data/blob/main/docs/data-quality.md) in the
+`tanzania-geo-data` repository.
 
 ## Development
 
@@ -471,6 +471,18 @@ composer install
 `TanzaniaDevKit\TanzaniaGeo\Internal` is private to the package and may change
 in any release.
 
+## TanzaniaGeo repositories
+
+| Repository | What it is |
+|---|---|
+| [tanzania-geo-data](https://github.com/TanzaniaDevKit/tanzania-geo-data) | The canonical dataset, the API contract and the cross-SDK checks |
+| [tanzania-geo-js](https://github.com/TanzaniaDevKit/tanzania-geo-js) | JavaScript and TypeScript SDK |
+| [tanzania-geo-python](https://github.com/TanzaniaDevKit/tanzania-geo-python) | Python SDK |
+| [tanzania-geo-php](https://github.com/TanzaniaDevKit/tanzania-geo-php) | PHP SDK |
+| [tanzania-geo-laravel](https://github.com/TanzaniaDevKit/tanzania-geo-laravel) | Laravel integration |
+| [tanzania-geo-dart](https://github.com/TanzaniaDevKit/tanzania-geo-dart) | Dart and Flutter SDK |
+| [tanzania-geo-docs](https://github.com/TanzaniaDevKit/tanzania-geo-docs) | Documentation and data explorer |
+
 ## Contributing
 
 TanzaniaGeo is a community project: corrections, improvements, tests,
@@ -492,7 +504,7 @@ maintainer; `composer release:check` refuses until then. See
 
 Not yet granted. TanzaniaGeo is a free, community-driven project; a software
 license (MIT is proposed) and the terms for the data are still to be assigned.
-Their status is recorded in `LICENSING.md` in the `tanzania-geo-data`
-repository. Until then `composer.json` carries Composer's
+Their status is recorded in [`LICENSING.md`](https://github.com/TanzaniaDevKit/tanzania-geo-data/blob/main/LICENSING.md) in
+the `tanzania-geo-data` repository. Until then `composer.json` carries Composer's
 `proprietary` marker, which only means "no license assigned yet" and keeps the
 release check closed.
