@@ -1,0 +1,81 @@
+{
+    "name": "tanzaniadevkit/tanzania-geo",
+    "description": "Tanzania's regions, districts and wards as an offline lookup library for PHP. No database, no network, no dependencies.",
+    "type": "library",
+    "license": "proprietary",
+    "authors": [
+        {
+            "name": "Fikiri SM"
+        }
+    ],
+    "keywords": [
+        "tanzania",
+        "regions",
+        "districts",
+        "wards",
+        "locations",
+        "geography",
+        "administrative-divisions",
+        "offline"
+    ],
+    "require": {
+        "php": ">=8.2"
+    },
+    "require-dev": {
+        "friendsofphp/php-cs-fixer": "^3.75",
+        "phpstan/phpstan": "^2.1",
+        "phpunit/phpunit": "^11.5 || ^12.0 || ^13.0"
+    },
+    "autoload": {
+        "psr-4": {
+            "TanzaniaDevKit\\TanzaniaGeo\\": "src/"
+        }
+    },
+    "autoload-dev": {
+        "psr-4": {
+            "TanzaniaDevKit\\TanzaniaGeo\\Tests\\": "tests/"
+        }
+    },
+    "scripts": {
+        "data:sync": "@php scripts/sync-data.php",
+        "data:generate": "@php scripts/generate-data.php",
+        "data:check": [
+            "@php scripts/sync-data.php --verify",
+            "@php scripts/generate-data.php --check"
+        ],
+        "lint": "php-cs-fixer check --diff",
+        "format": "php-cs-fixer fix",
+        "analyse": "phpstan analyse --no-progress",
+        "test": "phpunit",
+        "test:package": "@php scripts/check-package.php",
+        "check": [
+            "@data:check",
+            "@lint",
+            "@analyse",
+            "@test",
+            "@test:package"
+        ],
+        "release:check": "@php scripts/check-release.php"
+    },
+    "scripts-descriptions": {
+        "data:sync": "Copy a dataset release from ../tanzania-geo-data into data/, verifying checksums",
+        "data:generate": "Regenerate resources/data/ from data/",
+        "data:check": "Verify the vendored dataset and the generated files are current",
+        "lint": "Check code style",
+        "format": "Fix code style",
+        "analyse": "Static analysis (PHPStan, maximum level)",
+        "test": "Unit tests and the shared contract cases",
+        "test:package": "Build the distribution archive, check its contents, install it into a clean project",
+        "check": "Everything CI runs",
+        "release:check": "Refuse a release that is not ready: composer release:check v<version>"
+    },
+    "extra": {
+        "tanzania-geo": {
+            "dataset-version": "0.1.0",
+            "contract-version": "1.0.0"
+        }
+    },
+    "config": {
+        "sort-packages": true
+    }
+}

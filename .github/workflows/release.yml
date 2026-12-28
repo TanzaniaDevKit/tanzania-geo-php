@@ -1,0 +1,52 @@
+name: Release
+
+# Runs when a version tag is pushed. It repeats every check and drafts a GitHub
+# release for a person to review and publish.
+#
+# It does not publish the package. Packagist reads tags directly from a
+# registered public repository, so the decision to release is made before the
+# tag is created: run `composer release:check v<version>` first. This workflow
+# holds no Packagist credentials.
+
+on:
+  push:
+    tags: ["v*"]
+
+permissions:
+  contents: read
+
+jobs:
+  verify:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: shivammathur/setup-php@v2
+        with:
+          php-version: "8.4"
+          coverage: none
+          tools: composer:v2
+      - name: Install
+        run: composer update --no-interaction --no-progress --prefer-dist
+      - name: Release is ready (license resolved, tag matches the version, changelog dated)
+        run: composer release:check "$GITHUB_REF_NAME"
+      - name: All checks
+        run: composer check
+
+  draft-release:
+    needs: verify
+    runs-on: ubuntu-latest
+    permissions:
+      contents: write
+    steps:
+      - uses: actions/checkout@v4
+      - name: Draft a GitHub release from the changelog
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          version="${GITHUB_REF_NAME#v}"
+          awk -v version="$version" '
+            /^## \[/ { printing = index($0, "## [" version "]") == 1; next }
+            printing { print }
+          ' CHANGELOG.md > release-notes.md
+          gh release create "$GITHUB_REF_NAME" --draft --verify-tag \
+            --title "$GITHUB_REF_NAME" --notes-file release-notes.md

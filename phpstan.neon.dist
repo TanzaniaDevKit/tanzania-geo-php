@@ -1,0 +1,10 @@
+parameters:
+    level: max
+    paths:
+        - src
+        - tests
+        - scripts
+    tmpDir: .phpstan.cache
+    # The tests check at run time what the PHPDoc types promise; do not let the
+    # analyser assume those promises and call the checks redundant.
+    treatPhpDocTypesAsCertain: false

@@ -1,0 +1,60 @@
+<?php
+
+/**
+ * Refuse a release that is not ready.
+ *
+ *     php scripts/check-release.php v0.1.0
+ *
+ * Run it BEFORE creating the tag. Packagist publishes a version the moment its
+ * Git tag reaches a public, registered repository; nothing can stop it
+ * afterwards. The release workflow runs this again as a second check.
+ */
+
+declare(strict_types=1);
+
+use TanzaniaDevKit\TanzaniaGeo\TanzaniaGeo;
+
+require __DIR__ . '/../vendor/autoload.php';
+
+const ROOT = __DIR__ . '/..';
+
+$arguments = $_SERVER['argv'] ?? [];
+$tag = is_array($arguments) && is_string($arguments[1] ?? null) ? $arguments[1] : '';
+if ($tag === '') {
+    fwrite(STDERR, "usage: php scripts/check-release.php v<version>\n");
+    exit(2);
+}
+
+$composer = json_decode((string) file_get_contents(ROOT . '/composer.json'), true, flags: JSON_THROW_ON_ERROR);
+$license = is_array($composer) ? ($composer['license'] ?? null) : null;
+$changelog = (string) file_get_contents(ROOT . '/CHANGELOG.md');
+$readme = (string) file_get_contents(ROOT . '/README.md');
+$version = TanzaniaGeo::VERSION;
+
+$problems = [];
+if ($tag !== "v{$version}") {
+    $problems[] = "the tag {$tag} does not match TanzaniaGeo::VERSION ({$version})";
+}
+if (preg_match('/^## \[' . preg_quote($version, '/') . '\] - (.*)$/m', $changelog, $heading) !== 1) {
+    $problems[] = "CHANGELOG.md has no section for {$version}";
+} elseif (preg_match('/^\d{4}-\d{2}-\d{2}$/', trim($heading[1])) !== 1) {
+    $problems[] = "the CHANGELOG.md section for {$version} has no release date (it says \"" . trim($heading[1]) . '")';
+}
+if (!is_string($license) || $license === '' || strtolower($license) === 'proprietary') {
+    $problems[] = 'composer.json has no open-source license: the data license must be resolved first (see LICENSING.md in the data repository)';
+}
+if (!is_file(ROOT . '/LICENSE')) {
+    $problems[] = 'there is no LICENSE file';
+}
+if (str_contains($readme, 'not published to Packagist')) {
+    $problems[] = 'README.md still carries the "not published" status notice';
+}
+
+if ($problems !== []) {
+    fwrite(STDERR, "release: BLOCKED\n");
+    foreach ($problems as $problem) {
+        fwrite(STDERR, "  - {$problem}\n");
+    }
+    exit(1);
+}
+echo "release: {$tag} is ready\n";
