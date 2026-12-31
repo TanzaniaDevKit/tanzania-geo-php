@@ -2,7 +2,7 @@
     "name": "tanzaniadevkit/tanzania-geo",
     "description": "Tanzania's regions, districts and wards as an offline lookup library for PHP. No database, no network, no dependencies.",
     "type": "library",
-    "license": "proprietary",
+    "license": "MIT",
     "homepage": "https://github.com/TanzaniaDevKit/tanzania-geo-php",
     "support": {
         "issues": "https://github.com/TanzaniaDevKit/tanzania-geo-php/issues",

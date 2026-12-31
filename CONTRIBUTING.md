@@ -86,9 +86,11 @@ Packagist is different from npm and PyPI: there is no upload step. Once a
 repository is registered on packagist.org, **every Git tag pushed to it is
 published immediately**. So the safeguards come before the tag:
 
-1. The data license is resolved in the data repository.
-2. In `composer.json`, replace `"license": "proprietary"` with the chosen
-   license, and add the `LICENSE` file.
+1. The status of the bundled dataset is settled in the data repository, the
+   new `data/dataset.json` is synced here, and `DATA-NOTICE.md` says so. The MIT
+   License of the software does not cover the dataset.
+2. `composer.json` says `"license": "MIT"`, and `LICENSE` and `DATA-NOTICE.md`
+   are present.
 3. Set the version in `TanzaniaGeo::VERSION`, date its section in
    `CHANGELOG.md`, and remove the "not published" notice from `README.md`.
 4. `composer check`, then `composer release:check v<version>`. It must print
